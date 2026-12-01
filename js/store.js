@@ -254,9 +254,11 @@ function allSlots(dateStr) {
   var lunchStart = 12 * 60, lunchEnd = 13 * 60;
   var isWeekday = strToDate(dateStr).getDay() >= 1 && strToDate(dateStr).getDay() <= 5;
   while (cur + PARKVIEW.slotMinutes <= end) {
-    if (!(isWeekday && cur >= lunchStart && cur < lunchEnd)) {
-      out.push(pad2(Math.floor(cur / 60)) + ':' + pad2(cur % 60));
+    if (isWeekday && cur >= lunchStart && cur < lunchEnd) {
+      cur = lunchEnd; // afternoon grid restarts at 1pm, not 1:20
+      continue;
     }
+    out.push(pad2(Math.floor(cur / 60)) + ':' + pad2(cur % 60));
     cur += PARKVIEW.slotMinutes;
   }
   return out;
