@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parkview Dental — Dentist on South Lamar, Austin TX</title>
-<meta name="description" content="Parkview Dental is a small family dental clinic at 2418 South Lamar Blvd, Austin. Cleanings, fillings, implants, whitening. Call (512) 555-0147.">
+<meta name="description" content="Parkview Dental is a small family dental clinic at 2418 South Lamar Blvd, Austin. Cleanings $120, whitening $450 — prices printed before we start. Call (512) 555-0147.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23123332'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FAF8F4' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -17,26 +19,28 @@
 
 <main>
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>A small dental clinic on South Lamar.</h1>
-        <p class="lede">We're Parkview Dental — four dentists, two hygienists, and one very patient front desk, looking after South Austin smiles since 2011. No upsell, no surprise bills. We tell you the price before we start, every time.</p>
-        <p class="hero-actions">
-          <a class="btn btn-solid" href="book.html">Book an appointment</a>
-          <a class="btn btn-text" href="services.html">See our prices &rarr;</a>
-        </p>
-        <div class="trust-band">
-          <div class="trust-stat"><strong>4.4</strong><span>average Google rating</span></div>
-          <div class="trust-stat"><strong>10</strong><span>insurers we bill directly</span></div>
-          <div class="trust-stat"><strong>2</strong><span>emergency slots every weekday</span></div>
-          <div class="trust-stat"><strong>40 min</strong><span>a cleaning — not fifteen</span></div>
+    <div class="wrap">
+      <h1>A small dental clinic on South Lamar.</h1>
+      <div class="hero-lower">
+        <div>
+          <p class="lede">We're Parkview Dental — four dentists, two hygienists, and one very patient front desk, looking after South Austin smiles since 2011. No upsell, no surprise bills. We tell you the price before we start, every time.</p>
+          <p class="hero-actions">
+            <a class="btn btn-book" href="book.html">Book an appointment</a>
+            <a class="btn btn-text" href="#prices">See the price list &darr;</a>
+          </p>
+          <div class="figures-line">
+            <div><strong>4.4</strong><span>average Google rating</span></div>
+            <div><strong>10</strong><span>insurers we bill directly</span></div>
+            <div><strong>2</strong><span>emergency slots every weekday</span></div>
+            <div><strong>40 min</strong><span>a cleaning — not fifteen</span></div>
+          </div>
+          <p class="hero-note">New patients welcome. Most insurance accepted, and cleanings for kids under 12 are $75.</p>
         </div>
-        <p class="hero-note">New patients welcome. Most insurance accepted, and cleanings for kids under 12 are $75.</p>
+        <figure class="hero-photo">
+          <img src="img/hero-room.jpg" alt="Inside the Parkview Dental treatment rooms" fetchpriority="high">
+          <figcaption>Our rooms on South Lamar — the plant is real, the fish tank is not. It leaked.</figcaption>
+        </figure>
       </div>
-      <figure class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1100&q=80&auto=format&fit=crop" alt="Inside the Parkview Dental treatment rooms">
-        <figcaption>Our rooms on South Lamar — the plant is real, the fish tank is not. It leaked.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -61,32 +65,170 @@
     </div>
   </section>
 
-  <div class="marquee-band" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-set">
-        <span>Cleanings</span><span>Whitening</span><span>Implants</span><span>Kids' dentistry</span><span>Emergency care</span><span>Crowns &amp; fillings</span>
+  <section class="wrap section" id="prices">
+    <div class="ledger-head">
+      <h2>The price list</h2>
+      <p>The same list that's pinned up at the front desk — what you pay with no insurance. If you have a plan, we bill it first and tell you your share in writing before anything starts. Every row books that treatment; hover or tap one to see what's in the price.</p>
+    </div>
+
+    <div class="ledger-group">
+      <h3>Checkups &amp; cleaning</h3>
+      <ul class="ledger-list">
+        <li><a class="ledger-item" style="--i:0" href="book.html?service=cleaning">
+          <span class="ledger-row"><span class="ledger-name">Exam, cleaning &amp; X-rays</span><span class="ledger-dots"></span><span class="ledger-price">$120</span></span>
+          <span class="ledger-detail">The standard first visit. About an hour, all in.</span></a></li>
+        <li><a class="ledger-item" style="--i:1" href="book.html?service=kids-cleaning">
+          <span class="ledger-row"><span class="ledger-name">Kids' cleaning (under 12)</span><span class="ledger-dots"></span><span class="ledger-price">$75</span></span>
+          <span class="ledger-detail">With Dr. Beckett where possible — kids ask for him. Forty minutes, and parents stay in the room.</span></a></li>
+        <li><a class="ledger-item" style="--i:2" href="book.html?service=checkup">
+          <span class="ledger-row"><span class="ledger-name">Checkup only (exam &amp; X-rays)</span><span class="ledger-dots"></span><span class="ledger-price">$85</span></span>
+          <span class="ledger-detail">If you've had a cleaning elsewhere recently and just want a second pair of eyes.</span></a></li>
+        <li><a class="ledger-item" style="--i:3" href="book.html?service=emergency">
+          <span class="ledger-row"><span class="ledger-name">Emergency visit &amp; X-ray</span><span class="ledger-dots"></span><span class="ledger-price">$65</span></span>
+          <span class="ledger-detail">For pain, a broken tooth, a lost filling. The $65 comes off the treatment if you go ahead the same day.</span></a></li>
+      </ul>
+    </div>
+
+    <div class="ledger-group">
+      <h3>Repairs</h3>
+      <ul class="ledger-list">
+        <li><a class="ledger-item" style="--i:0" href="book.html?service=filling">
+          <span class="ledger-row"><span class="ledger-name">Tooth-colored filling</span><span class="ledger-dots"></span><span class="ledger-price">$180–$260</span></span>
+          <span class="ledger-detail">Depends on the size and how many surfaces. We'll tell you which end of the range before we start.</span></a></li>
+        <li><a class="ledger-item" style="--i:1" href="book.html?service=crown">
+          <span class="ledger-row"><span class="ledger-name">Crown</span><span class="ledger-dots"></span><span class="ledger-price">$950</span></span>
+          <span class="ledger-detail">Porcelain, made by a lab here in Texas. Price includes the temporary and the final fitting.</span></a></li>
+        <li><a class="ledger-item" style="--i:2" href="book.html?service=root-canal">
+          <span class="ledger-row"><span class="ledger-name">Root canal</span><span class="ledger-dots"></span><span class="ledger-price">from $780</span></span>
+          <span class="ledger-detail">Front teeth at the lower end, molars at the higher. Most are done in one visit by Dr. Lindqvist.</span></a></li>
+        <li><a class="ledger-item" style="--i:3" href="book.html?service=extraction">
+          <span class="ledger-row"><span class="ledger-name">Extraction</span><span class="ledger-dots"></span><span class="ledger-price">$220–$340</span></span>
+          <span class="ledger-detail">Simple extractions at the lower end; surgical (including most wisdom teeth) at the top. Dr. Okafor does these.</span></a></li>
+      </ul>
+    </div>
+
+    <div class="ledger-group">
+      <h3>Cosmetic</h3>
+      <ul class="ledger-list">
+        <li><a class="ledger-item" style="--i:0" href="book.html?service=whitening">
+          <span class="ledger-row"><span class="ledger-name">Teeth whitening (in office)</span><span class="ledger-dots"></span><span class="ledger-price">$450</span></span>
+          <span class="ledger-detail">About 90 minutes, in the chair with Dr. Raman. More on this just below.</span></a></li>
+        <li><a class="ledger-item" style="--i:1" href="book.html?service=invisalign">
+          <span class="ledger-row"><span class="ledger-name">Invisalign consult</span><span class="ledger-dots"></span><span class="ledger-price">Free</span></span>
+          <span class="ledger-detail">With Dr. Raman. Includes a scan and a straight answer on whether you're a candidate. Full treatment runs from $3,800.</span></a></li>
+        <li><a class="ledger-item" style="--i:2" href="book.html?service=night-guard">
+          <span class="ledger-row"><span class="ledger-name">Night guard (custom)</span><span class="ledger-dots"></span><span class="ledger-price">$380</span></span>
+          <span class="ledger-detail">If you grind your teeth. Fitted here, made by the same Texas lab as our crowns — not a boil-and-bite from the drugstore.</span></a></li>
+      </ul>
+    </div>
+
+    <div class="ledger-group">
+      <h3>Implants</h3>
+      <ul class="ledger-list">
+        <li><a class="ledger-item" style="--i:0" href="book.html?service=implant-consult">
+          <span class="ledger-row"><span class="ledger-name">Implant consult</span><span class="ledger-dots"></span><span class="ledger-price">Free</span></span>
+          <span class="ledger-detail">Includes a 3D scan and a written plan with the full cost and timeline. Implants take months, and anyone who tells you otherwise is selling.</span></a></li>
+        <li><a class="ledger-item" style="--i:1" href="book.html?service=implant">
+          <span class="ledger-row"><span class="ledger-name">Implant + crown</span><span class="ledger-dots"></span><span class="ledger-price">from $3,200</span></span>
+          <span class="ledger-detail">Most people land between $3,200 and $3,900. A bone graft, if you need one, is the usual reason for the higher end — you'll know at the consult, not after.</span></a></li>
+      </ul>
+    </div>
+
+    <p class="small-print" style="margin-top: 26px;">Prices last checked and updated in November 2026. A written quote from us is good for 90 days, and there's 10% off if you pay in full at the visit without insurance. <a href="services.html">The full list, with the fine print in normal size &rarr;</a></p>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap ba-grid">
+      <div>
+        <h2>Whitening, honestly.</h2>
+        <p>Drag the handle. That's the kind of lift whitening gives on teeth that take it well — and the honest part is that not all teeth do. Some won't go as white, and Dr. Raman will tell you how far yours will actually go before you pay anything. One of the reviews further down says exactly that, from the patient's side.</p>
+        <p class="ba-price">$450</p>
+        <p class="small-print">In the chair with Dr. Raman, about 90 minutes.</p>
+        <p><a class="btn btn-book" href="book.html?service=whitening">Book whitening</a></p>
       </div>
-      <div class="marquee-set">
-        <span>Cleanings</span><span>Whitening</span><span>Implants</span><span>Kids' dentistry</span><span>Emergency care</span><span>Crowns &amp; fillings</span>
+      <div>
+        <div class="ba" id="ba-slider">
+          <img src="img/smile-before.jpg" alt="A smile before whitening — an example">
+          <img class="ba-after" src="img/smile-after.jpg" alt="" aria-hidden="true">
+          <span class="ba-tag ba-tag-before">Before</span>
+          <span class="ba-tag ba-tag-after">After</span>
+          <span class="ba-handle"><span class="ba-knob">&#9664;&#9654;</span></span>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="Before and after whitening comparison — drag or use arrow keys">
+        </div>
+        <p class="small-print" style="margin-top: 10px;">An example, not a promise — the same smile, before and after. Your lift depends on your teeth.</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="bleed-photo">
+    <img src="img/exam.jpg" alt="Dr. Lindqvist walking a patient through her X-ray before any work starts">
+    <div class="bleed-panel">
+      <h2>Nervous? Most people are.</h2>
+      <p>Roughly a third of our patients tell us they avoided dentists for years before coming in. We get it. We explain before we do anything, and you can raise a hand at any point and we stop. That is a promise we actually keep — ask anyone in the reviews below.</p>
+      <p><a href="team.html">Meet the four dentists &rarr;</a></p>
+    </div>
+  </section>
 
   <section class="wrap section">
-    <div class="split">
-      <div>
-        <h2>The everyday work</h2>
-        <p>Most of what we do is unglamorous and important: cleanings, fillings, crowns, the odd root canal. Prices below are what you pay without insurance — if you have a plan, we bill them first and tell you your share before we touch a tooth.</p>
-        <p><a href="services.html">Full price list, including the fine print &rarr;</a></p>
+    <h2>Four dentists, on purpose</h2>
+    <p class="narrow">Small on purpose — when you come back in six months, the same people will be here.</p>
+    <div class="doc-index">
+      <a class="doc-row" href="team.html#lindqvist">
+        <span class="doc-name">Dr. Sarah Lindqvist<span class="doc-role">General dentistry · clinic owner</span></span>
+        <span class="doc-line">Has a reputation — the reviews mention it — for talking patients out of work they don't need.</span>
+        <span class="doc-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="doc-row" href="team.html#okafor">
+        <span class="doc-name">Dr. James Okafor<span class="doc-role">Implants &amp; oral surgery</span></span>
+        <span class="doc-line">900+ implants since 2016, and blunt about how long they'll take. You'll get the timeline in writing.</span>
+        <span class="doc-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="doc-row" href="team.html#raman">
+        <span class="doc-name">Dr. Priya Raman<span class="doc-role">Invisalign &amp; cosmetic</span></span>
+        <span class="doc-line">Will tell you if whitening won't work well on a particular tooth — before you pay for it.</span>
+        <span class="doc-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="doc-row" href="team.html#beckett">
+        <span class="doc-name">Dr. Tom Beckett<span class="doc-role">Family &amp; kids</span></span>
+        <span class="doc-line">The one your six-year-old will ask for by name. Lets them hold the mirror and count their own teeth.</span>
+        <span class="doc-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top: 0;">
+    <h2>Insurance we bill directly</h2>
+    <p class="narrow">If your plan is on this list, we file the claim for you — you only pay your share at the desk. If it isn't, call us anyway; we work with a lot of out-of-network plans and we'll check your coverage before you book, free.</p>
+    <ul class="insurer-cols">
+      <li>Delta Dental</li>
+      <li>Cigna</li>
+      <li>Aetna</li>
+      <li>MetLife</li>
+      <li>Guardian</li>
+      <li>Humana</li>
+      <li>UnitedHealthcare</li>
+      <li>BlueCross BlueShield of Texas</li>
+      <li>Ameritas</li>
+      <li>Principal</li>
+    </ul>
+    <p class="small-print">No insurance? Our prices are printed above, and we offer a 10% discount for payment in full at the visit. We also take CareCredit.</p>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap">
+      <h2>What patients say</h2>
+      <p class="narrow">Pulled from our Google listing — all of them are on the contact page, including the three-star one about a bad Saturday wait. That wait was genuinely our fault, and there's a second Saturday hygienist now because of it.</p>
+      <div class="quote-wrap" id="home-quote" style="margin-top: 30px;">
+        <div class="quote-stars" id="quote-stars" aria-hidden="true">★★★★★</div>
+        <blockquote class="quote-text" id="quote-text">&ldquo;Been going here three years. They've talked me out of two crowns I thought I needed — a dentist who talks you out of spending money is a dentist you keep.&rdquo;</blockquote>
+        <p class="quote-meta" id="quote-meta"><strong>Marcus T.</strong> · 2 months ago · Google review</p>
+        <div class="quote-controls">
+          <button class="quote-btn" id="quote-prev" type="button">&larr; Previous</button>
+          <span class="quote-count" id="quote-count"></span>
+          <button class="quote-btn" id="quote-next" type="button">Next &rarr;</button>
+        </div>
       </div>
-      <ul class="price-list">
-        <li><span>Exam, cleaning &amp; X-rays</span><strong>$120</strong></li>
-        <li><span>Kids' cleaning (under 12)</span><strong>$75</strong></li>
-        <li><span>Tooth-colored filling</span><strong>$180–$260</strong></li>
-        <li><span>Crown</span><strong>$950</strong></li>
-        <li><span>Root canal</span><strong>from $780</strong></li>
-        <li><span>Emergency visit &amp; X-ray</span><strong>$65</strong></li>
-      </ul>
+      <p style="margin-top: 26px;"><a href="contact.html#reviews">Read all reviews &rarr;</a></p>
     </div>
   </section>
 
@@ -117,57 +259,7 @@
     </div>
   </section>
 
-  <section class="section section-tint">
-    <div class="wrap split split-flip">
-      <figure class="side-photo">
-        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1000&q=80&auto=format&fit=crop" alt="A dentist examining a patient at Parkview Dental">
-      </figure>
-      <div>
-        <h2>Nervous? Most people are.</h2>
-        <p>Roughly a third of our patients tell us they avoided dentists for years before coming in. We get it. The chairs are comfortable, we explain before we do anything, and you can raise a hand at any point and we stop. That is a promise we actually keep — ask anyone in the reviews below.</p>
-        <p>Dr. Lindqvist started Parkview in 2011 after five years at a big group practice where appointments were fifteen minutes and nobody knew anyone's name. Here, cleanings are forty minutes and we know your name, your kids, and probably your dog's name too.</p>
-        <p><a href="team.html">Meet the four dentists &rarr;</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <h2>Insurance we bill directly</h2>
-    <p class="narrow">If your plan is on this list, we file the claim for you — you only pay your share at the desk. If it isn't, call us anyway; we work with a lot of out-of-network plans and we'll check your coverage before you book, free.</p>
-    <ul class="insurer-cols">
-      <li>Delta Dental</li>
-      <li>Cigna</li>
-      <li>Aetna</li>
-      <li>MetLife</li>
-      <li>Guardian</li>
-      <li>Humana</li>
-      <li>UnitedHealthcare</li>
-      <li>BlueCross BlueShield of Texas</li>
-      <li>Ameritas</li>
-      <li>Principal</li>
-    </ul>
-    <p class="small-print">No insurance? Our prices are printed on the services page, and we offer a 10% discount for payment in full at the visit. We also take CareCredit.</p>
-  </section>
-
-  <section class="section section-tint">
-    <div class="wrap">
-      <h2>What patients say</h2>
-      <p class="narrow">Pulled from our Google listing — all of them are on the contact page, including the three-star one about a bad Saturday wait. That wait was genuinely our fault, and there's a second Saturday hygienist now because of it.</p>
-      <div class="tcarousel" id="home-carousel">
-        <div class="tc-viewport">
-          <div class="tc-track" id="tc-track"></div>
-        </div>
-        <div class="tc-controls">
-          <button class="tc-btn" id="tc-prev" type="button" aria-label="Previous review">&larr;</button>
-          <div class="tc-dots" id="tc-dots"></div>
-          <button class="tc-btn" id="tc-next" type="button" aria-label="Next review">&rarr;</button>
-        </div>
-      </div>
-      <p><a href="contact.html#reviews">Read all reviews &rarr;</a></p>
-    </div>
-  </section>
-
-  <section class="wrap section">
+  <section class="wrap section" style="padding-top: 0;">
     <h2>Questions everybody asks</h2>
     <div class="faq-list">
       <details>
@@ -222,10 +314,8 @@
 <script src="js/store.js"></script>
 <script src="js/app.js"></script>
 <script src="js/chat.js"></script>
-<script src="js/carousel.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="js/quote.js"></script>
+<script src="js/slider.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
