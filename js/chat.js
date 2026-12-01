@@ -1,87 +1,26 @@
-/* Front-desk chat widget. It's Rosa's scripts, basically: a keyword
-   knowledge base built from the questions the desk actually gets, plus
-   two things it can DO — hand you into the booking page with your
-   service picked, and take a message that lands in the admin page.
-   No pretending to be a person beyond "the front desk", and anything it
-   doesn't know becomes a message for a human. */
+/* Front-desk chat. It's Rosa's scripts, basically: a keyword knowledge
+   base built from the questions the desk actually gets, plus two things
+   it can DO — hand you into the booking page with your service picked,
+   and take a message that lands in the admin page. No pretending to be
+   a person beyond "the front desk", and anything it doesn't know
+   becomes a message for a human.
+   ChatKB (the knowledge base) is kept separate from the widget code so
+   the matching can be tested on its own. */
 
-(function () {
-  var root = document.getElementById('chat-root');
-  if (!root) return;
+/* ================= knowledge base ================= */
 
-  root.innerHTML =
-    '<button class="chat-launcher" id="chat-launcher" aria-label="Chat with the front desk">' +
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
-      'Front desk chat</button>' +
-    '<div class="chat-panel hidden" id="chat-panel" role="dialog" aria-label="Chat with Parkview Dental front desk">' +
-      '<div class="chat-head"><div><div class="chat-title">Parkview front desk</div>' +
-      '<div class="chat-sub">Rosa\'s team · replies in a few seconds</div></div>' +
-      '<button class="chat-close" id="chat-close" aria-label="Close chat">×</button></div>' +
-      '<div class="chat-body" id="chat-body"></div>' +
-      '<div class="chat-quick" id="chat-quick"></div>' +
-      '<form class="chat-form" id="chat-form">' +
-        '<input id="chat-input" type="text" placeholder="Ask about prices, hours, booking…" autocomplete="off">' +
-        '<button type="submit">Send</button></form>' +
-    '</div>';
-
-  var panel = document.getElementById('chat-panel');
-  var launcher = document.getElementById('chat-launcher');
-  var body = document.getElementById('chat-body');
-  var input = document.getElementById('chat-input');
-  var quick = document.getElementById('chat-quick');
-  var greeted = false;
-  var leadFlow = null; // { step: 'name'|'phone'|'message', data: {} }
-
-  var QUICK = ['What does a cleaning cost?', 'Opening hours', 'Book an appointment', 'Do you take my insurance?', "I'm in pain"];
-
-  function esc(s) {
-    return s.replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function addMsg(html, who) {
-    var div = document.createElement('div');
-    div.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
-    div.innerHTML = html;
-    body.appendChild(div);
-    body.scrollTop = body.scrollHeight;
-    return div;
-  }
-  function addUserMsg(text) { addMsg('<p>' + esc(text) + '</p>', 'user'); }
-
-  function showTyping() {
-    var div = document.createElement('div');
-    div.className = 'msg msg-bot msg-typing';
-    div.innerHTML = '<span></span><span></span><span></span>';
-    body.appendChild(div);
-    body.scrollTop = body.scrollHeight;
-    return div;
-  }
-
-  function botReply(html) {
-    var typing = showTyping();
-    // Rosa types fast but not instantly; longer answers take a beat longer
-    var delay = 750 + Math.min(html.length * 2.2, 900);
-    setTimeout(function () {
-      typing.remove();
-      addMsg(html, 'bot');
-    }, delay);
-  }
-
+var ChatKB = (function () {
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function priceLine(s) { return '<strong>' + s.name + ' — ' + s.priceLabel + '</strong>'; }
 
   function bookBtn(serviceId, label) {
     var href = 'book.html' + (serviceId ? '?service=' + serviceId : '');
     return '<a class="chat-link-btn" href="' + href + '">' + (label || 'Open the booking page') + '</a>';
   }
 
-  /* ---------- knowledge base ----------
-     Order matters: this list is checked top to bottom and specific
-     things (a named treatment) win over general ones (prices). */
-
-  function priceLine(s) { return '<strong>' + s.name + ' — ' + s.priceLabel + '</strong>'; }
-
+  /* Order matters: checked top to bottom, and specific things (a named
+     treatment) win over general ones (prices in general). */
   var INTENTS = [
     {
       key: 'emergency',
@@ -153,10 +92,10 @@
       match: ['hour', 'open', 'close', 'when are you', 'saturday', 'sunday', 'weekend'],
       reply: function () {
         var now = new Date();
-        var todayLine = '';
         var today = PARKVIEW.hours[now.getDay()];
-        if (!today) todayLine = 'We\'re closed today (Sunday).';
-        else todayLine = 'Today we\'re open ' + fmtTime(today.open) + ' – ' + fmtTime(today.close) + '.';
+        var todayLine = !today
+          ? 'We\'re closed today (Sunday).'
+          : 'Today we\'re open ' + fmtTime(today.open) + ' – ' + fmtTime(today.close) + '.';
         return '<p>Our hours: <strong>Mon–Fri 8:00 AM – 6:00 PM, Saturday 9:00 AM – 2:00 PM, closed Sundays.</strong> ' + todayLine + '</p><p>We close for lunch 12:00–1:00 on weekdays, phones too.</p>';
       }
     },
@@ -204,9 +143,9 @@
     },
     {
       key: 'human',
+      startsLead: true,
       match: ['human', 'real person', 'call me', 'call back', 'callback', 'phone me', 'leave a message', 'message'],
       reply: function () {
-        startLeadFlow();
         return '<p>Of course. I\'ll take a message and Rosa will call you back during opening hours. First — what\'s your name?</p>';
       }
     },
@@ -235,19 +174,83 @@
   function matchIntent(text) {
     var t = ' ' + text.toLowerCase() + ' ';
     for (var i = 0; i < INTENTS.length; i++) {
-      var intent = INTENTS[i];
-      for (var j = 0; j < intent.match.length; j++) {
-        if (t.indexOf(intent.match[j]) > -1) return intent;
+      for (var j = 0; j < INTENTS[i].match.length; j++) {
+        if (t.indexOf(INTENTS[i].match[j]) > -1) return INTENTS[i];
       }
     }
     return null;
   }
 
-  /* ---------- message-taking (lead) flow ---------- */
+  return { matchIntent: matchIntent, INTENTS: INTENTS };
+})();
 
-  function startLeadFlow() {
-    leadFlow = { step: 'name', data: {} };
+/* ================= the widget ================= */
+
+(function () {
+  var root = document.getElementById('chat-root');
+  if (!root) return;
+
+  root.innerHTML =
+    '<button class="chat-launcher" id="chat-launcher" aria-label="Chat with the front desk">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+      'Front desk chat</button>' +
+    '<div class="chat-panel hidden" id="chat-panel" role="dialog" aria-label="Chat with Parkview Dental front desk">' +
+      '<div class="chat-head"><div><div class="chat-title">Parkview front desk</div>' +
+      '<div class="chat-sub">Rosa\'s team · replies in a few seconds</div></div>' +
+      '<button class="chat-close" id="chat-close" aria-label="Close chat">×</button></div>' +
+      '<div class="chat-body" id="chat-body"></div>' +
+      '<div class="chat-quick" id="chat-quick"></div>' +
+      '<form class="chat-form" id="chat-form">' +
+        '<input id="chat-input" type="text" placeholder="Ask about prices, hours, booking…" autocomplete="off">' +
+        '<button type="submit">Send</button></form>' +
+    '</div>';
+
+  var panel = document.getElementById('chat-panel');
+  var launcher = document.getElementById('chat-launcher');
+  var body = document.getElementById('chat-body');
+  var input = document.getElementById('chat-input');
+  var quick = document.getElementById('chat-quick');
+  var greeted = false;
+  var leadFlow = null; // { step: 'name'|'phone'|'message', data: {} }
+
+  var QUICK = ['What does a cleaning cost?', 'Opening hours', 'Book an appointment', 'Do you take my insurance?', "I'm in pain"];
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
+
+  function addMsg(html, who) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+    div.innerHTML = html;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    return div;
+  }
+  function addUserMsg(text) { addMsg('<p>' + esc(text) + '</p>', 'user'); }
+
+  function showTyping() {
+    var div = document.createElement('div');
+    div.className = 'msg msg-bot msg-typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    return div;
+  }
+
+  function botReply(html) {
+    var typing = showTyping();
+    // Rosa types fast but not instantly; longer answers take a beat longer
+    var delay = 750 + Math.min(html.length * 2.2, 900);
+    setTimeout(function () {
+      typing.remove();
+      addMsg(html, 'bot');
+    }, delay);
+  }
+
+  /* ---------- message-taking (lead) flow ---------- */
 
   function handleLeadStep(text) {
     if (/^(cancel|never mind|stop)$/i.test(text.trim())) {
@@ -291,14 +294,15 @@
 
     if (leadFlow) { handleLeadStep(text); return; }
 
-    var intent = matchIntent(text);
+    var intent = ChatKB.matchIntent(text);
     if (intent) {
       unknownCount = 0;
+      if (intent.startsLead) leadFlow = { step: 'name', data: {} };
       botReply(intent.reply(text.toLowerCase()));
     } else {
       unknownCount++;
       if (unknownCount >= 2) {
-        startLeadFlow();
+        leadFlow = { step: 'name', data: {} };
         botReply('<p>I don\'t want to guess at that and get it wrong. Let me take a message instead — Rosa will call you back with a real answer. What\'s your name? <span style="color:var(--ink-soft)">(or type "cancel")</span></p>');
       } else {
         botReply('<p>Hmm, I\'m not sure about that one — I\'m a simple front-desk chat and I\'d rather not make something up. I can help with <strong>prices, hours, insurance, parking, directions, booking, or cancellations</strong>. Or type <strong>"leave a message"</strong> and a human will call you back.</p>');
@@ -334,9 +338,9 @@
     panel.classList.add('hidden');
     launcher.classList.remove('hidden');
   });
-
-  // let the node tests reach the matcher without a DOM
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { matchIntent: matchIntent };
-  }
 })();
+
+// node tests reach the matcher here; browsers ignore this
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { matchIntent: ChatKB.matchIntent };
+}
