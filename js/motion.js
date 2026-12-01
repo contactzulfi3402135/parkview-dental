@@ -162,6 +162,7 @@
     { box: '.team-list', item: '.dentist' },
     { box: '.reviews', item: '.review' },
     { box: '.insurer-cols', item: 'li' },
+    { box: '.compare-grid', item: '.compare-col' },
     { box: '.faq-list', item: 'details' }
   ];
   groups.forEach(function (g) {
