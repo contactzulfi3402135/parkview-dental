@@ -79,6 +79,7 @@ table.prices tr:hover td:first-child { padding-left: 11px; }
    pure-CSS pieces (the band, the hover transitions) too. */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
+  .tc-track { transition: none; }
   .btn, .mainnav a::after, .price-list li,
   table.prices tr, table.prices td:first-child { transition: none; }
 }

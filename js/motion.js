@@ -184,6 +184,7 @@
   // whole blocks — fades up on its own as it arrives
   var singleSelectors = [
     '.page-head',
+    '.tcarousel',
     '.split > *',
     'main h2',
     '.price-group h2', '.price-group .group-note', '.price-group > p',

@@ -198,6 +198,30 @@ figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; fon
 .review p { font-size: 0.96rem; margin: 0; }
 .review .review-source { font-size: 0.8rem; color: var(--ink-soft); margin-top: 10px; }
 
+/* ---------- home review carousel ---------- */
+/* Same review cards as the contact page grid, one at a time. The
+   track is a plain flex row slid sideways; no library, nothing to
+   load. Height follows the tallest card, so the page doesn't jump
+   as it turns. */
+.tcarousel { margin-top: 26px; }
+.tc-viewport { overflow: hidden; }
+.tc-track { display: flex; transition: transform 0.55s ease; }
+.tc-slide { flex: 0 0 100%; min-width: 0; padding: 2px; }
+.tc-slide .review { max-width: 720px; margin: 0 auto; height: 100%; }
+.tc-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; }
+.tc-btn {
+  width: 40px; height: 40px; border-radius: 50%; flex: none;
+  border: 1px solid var(--pine); background: #fff; color: var(--pine);
+  font-size: 1.05rem; line-height: 1; cursor: pointer; font-family: inherit;
+}
+.tc-btn:hover { background: var(--pine-soft); }
+.tc-dots { display: flex; gap: 8px; }
+.tc-dot {
+  width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0;
+  background: var(--line); cursor: pointer;
+}
+.tc-dot[aria-current="true"] { background: var(--pine); }
+
 .faq-list { max-width: 760px; }
 .faq-list details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .faq-list details:first-child { border-top: 1px solid var(--line); }
