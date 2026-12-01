@@ -24,7 +24,7 @@
           '<a href="services.html"' + current('Services', 'services.html') + '>Services &amp; prices</a>' +
           '<a href="team.html"' + current('Team', 'team.html') + '>Our team</a>' +
           '<a href="contact.html"' + current('Contact', 'contact.html') + '>Contact &amp; FAQ</a>' +
-          '<a class="btn btn-solid" href="book.html" style="padding:9px 18px;">Book a visit</a>' +
+          '<a class="btn btn-book" href="book.html" style="padding:9px 18px;">Book a visit</a>' +
         '</nav>' +
       '</div></div>';
 
