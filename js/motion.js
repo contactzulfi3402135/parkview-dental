@@ -65,12 +65,14 @@
       if (splitDone) return;
       splitDone = true;
       var inners = splitToLines(heroH1);
-      // two frames so the starting transform is painted before the rise
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          inners.forEach(function (inner) { inner.classList.add('risen'); });
-        });
-      });
+      // two frames so the starting transform is painted before the rise;
+      // the timer is a backstop so the headline can never be stranded
+      // hidden if frames are throttled
+      var reveal = function () {
+        inners.forEach(function (inner) { inner.classList.add('risen'); });
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(reveal); });
+      setTimeout(reveal, 150);
     };
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(runSplit);
