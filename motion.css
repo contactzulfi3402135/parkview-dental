@@ -26,3 +26,59 @@ html.lenis, html.lenis body { height: auto; }
    first) — the frame has to clip, or the drift spills over the text */
 .side-photo { overflow: hidden; border-radius: 4px; }
 .side-photo img, .map-block img { will-change: transform; }
+
+/* ---------- header stays put ---------- */
+/* The whole header sticks: the phone number and the Book button stay
+   one glance away however far down the page someone has read. */
+#site-header { position: sticky; top: 0; z-index: 55; }
+#reviews { scroll-margin-top: 130px; }
+
+/* ---------- micro-interactions ---------- */
+
+/* nav links grow a line underneath instead of taking the browser's
+   default underline */
+.mainnav a:not(.btn) { position: relative; }
+.mainnav a:not(.btn)::after {
+  content: ''; position: absolute; left: 0; bottom: -5px;
+  width: 100%; height: 2px; background: var(--pine);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.22s ease-out;
+}
+.mainnav a:not(.btn):hover::after,
+.mainnav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+.mainnav a:hover, .mainnav a[aria-current="page"] { text-decoration: none; }
+
+/* buttons press, they don't just change colour */
+.btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out; }
+.btn:active { transform: scale(0.97); }
+
+/* price rows lean in slightly on hover — a nudge, not a jump */
+.price-list li { transition: background-color 0.2s ease-out, padding-left 0.2s ease-out; }
+.price-list li:hover { background: var(--mist); padding-left: 9px; }
+table.prices tr { transition: background-color 0.2s ease-out; }
+table.prices tr:hover { background: var(--mist); }
+table.prices td:first-child { transition: padding-left 0.2s ease-out; }
+table.prices tr:hover td:first-child { padding-left: 11px; }
+
+/* ---------- services band (home page only) ---------- */
+/* One slow ticker with the everyday services, in the clinic green.
+   It duplicates what's listed right below it, so it's decorative —
+   aria-hidden, and it stops dead for reduced-motion users. */
+.marquee-band { background: var(--pine); color: #fff; overflow: hidden; padding: 13px 0; }
+.marquee-track { display: flex; width: max-content; animation: marquee 46s linear infinite; }
+.marquee-set { display: flex; align-items: center; }
+.marquee-set span {
+  font-family: "Libre Franklin", sans-serif; font-weight: 600;
+  font-size: 1.02rem; white-space: nowrap;
+}
+.marquee-set span::after { content: '·'; margin: 0 30px; opacity: 0.55; font-weight: 400; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- reduced motion ---------- */
+/* motion.js already refuses to run for these users; this covers the
+   pure-CSS pieces (the band, the hover transitions) too. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .btn, .mainnav a::after, .price-list li,
+  table.prices tr, table.prices td:first-child { transition: none; }
+}
