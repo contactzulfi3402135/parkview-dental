@@ -129,4 +129,99 @@
       runSplit();
     }
   }
+
+  /* ---------- section reveals ---------- */
+
+  // Everything animated registers here first, so a block and its children
+  // never get two animations stacked on top of each other.
+  var claimed = new Set();
+  function claim(el) {
+    if (claimed.has(el)) return false;
+    claimed.add(el);
+    return true;
+  }
+  function insideClaimed(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && c.contains(el)) found = true; });
+    return found;
+  }
+  function hasClaimedInside(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && el.contains(c)) found = true; });
+    return found;
+  }
+
+  var HIDDEN = { opacity: 0, y: 30 };
+
+  // grouped things — price rows, dentists, reviews, insurers — rise
+  // together with a small stagger rather than one lonely fade each
+  var groups = [
+    { box: '.infobar-grid', item: ':scope > div' },
+    { box: '.price-list', item: 'li' },
+    { box: 'table.prices', item: 'tr' },
+    { box: '.team-list', item: '.dentist' },
+    { box: '.reviews', item: '.review' },
+    { box: '.insurer-cols', item: 'li' },
+    { box: '.faq-list', item: 'details' }
+  ];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g.box).forEach(function (box) {
+      var items = Array.prototype.filter.call(box.querySelectorAll(g.item), claim);
+      if (!items.length) return;
+      gsap.set(items, HIDDEN);
+      ScrollTrigger.batch(items, {
+        start: 'top 85%',
+        once: true,
+        onEnter: function (batch) {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 });
+        }
+      });
+    });
+  });
+
+  // everything else — page heads, section headings, split columns,
+  // whole blocks — fades up on its own as it arrives
+  var singleSelectors = [
+    '.page-head',
+    '.split > *',
+    'main h2',
+    '.price-group h2', '.price-group .group-note', '.price-group > p',
+    '.emergency-inner > *',
+    '.map-block',
+    'main .wrap > p'
+  ];
+  var singles = [];
+  singleSelectors.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
+      claim(el);
+      singles.push(el);
+    });
+  });
+  singles.forEach(function (el) {
+    gsap.set(el, HIDDEN);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.85 }); }
+    });
+  });
+
+  /* ---------- parallax on the wide photos ---------- */
+  // Kept small: the photo is scaled up a touch so it has room to drift
+  // inside its frame without ever showing an edge.
+  document.querySelectorAll('.side-photo img, .map-block img').forEach(function (img) {
+    gsap.set(img, { scale: 1.2 });
+    gsap.fromTo(img, { yPercent: -9 }, {
+      yPercent: 9,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: img.closest('figure') || img,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  });
 })();

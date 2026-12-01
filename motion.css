@@ -21,3 +21,8 @@ html.lenis, html.lenis body { height: auto; }
 
 .hero-photo { will-change: clip-path; }
 .hero-photo img { will-change: transform; }
+
+/* parallax photos drift inside their frame (motion.js scales them up
+   first) — the frame has to clip, or the drift spills over the text */
+.side-photo { overflow: hidden; border-radius: 4px; }
+.side-photo img, .map-block img { will-change: transform; }
