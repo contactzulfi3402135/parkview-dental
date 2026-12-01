@@ -91,7 +91,7 @@
 
   var heroH1 = document.querySelector('.hero h1');
   var heroPhoto = document.querySelector('.hero-photo');
-  var heroRest = document.querySelectorAll('.hero .lede, .hero .hero-actions, .hero .hero-note');
+  var heroRest = document.querySelectorAll('.hero .lede, .hero .hero-actions, .hero .trust-band, .hero .hero-note');
 
   if (heroRest.length) {
     gsap.set(heroRest, { opacity: 0, y: 22 });

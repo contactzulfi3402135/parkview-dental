@@ -115,6 +115,18 @@ figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; fon
 .lede { font-size: 1.16rem; color: var(--ink-soft); max-width: 34em; }
 .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .hero-note { font-size: 0.92rem; color: var(--ink-soft); margin-top: 14px; }
+
+/* the numbers a new patient actually wants, straight under the buttons */
+.trust-band {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-top: 28px; max-width: 600px;
+}
+.trust-stat { background: var(--pine-soft); border-radius: var(--radius); padding: 12px 13px; }
+.trust-stat strong {
+  display: block; font-family: "Libre Franklin", sans-serif; font-weight: 800;
+  font-size: 1.32rem; line-height: 1.1; color: var(--pine-dark);
+}
+.trust-stat span { display: block; font-size: 0.78rem; line-height: 1.35; color: var(--ink-soft); margin-top: 3px; }
 .hero-photo img { border-radius: 4px; aspect-ratio: 4/3.4; object-fit: cover; width: 100%; }
 
 .infobar { background: var(--mist); border-bottom: 1px solid var(--line); }
@@ -363,6 +375,7 @@ footer a:hover { color: #fff; }
   .book-summary { position: static; }
 }
 @media (max-width: 620px) {
+  .trust-band { grid-template-columns: 1fr 1fr; }
   .mainnav {
     display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff;
     flex-direction: column; align-items: flex-start; padding: 16px 22px; gap: 14px;
