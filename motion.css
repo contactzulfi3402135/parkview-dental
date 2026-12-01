@@ -1,85 +1,66 @@
-/* Motion layer styles — loaded only by the marketing pages
-   (home, services, team, contact). The booking page and staff view
-   keep the plain styles.css and stay completely still. */
+/* Motion layer — marketing pages only (home, services, team, contact).
+   Booking and the staff view never load this.
 
-/* Lenis' own recommended base styles */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
+   This site's choreography is deliberately not the house recipe:
+   no smooth scroll, no fade-up on sections. One orchestrated moment
+   (the hero headline), the price list settling in row by row the
+   first time it's scrolled to, and small honest transitions on the
+   interactive pieces. Everything else is still. */
+
+/* ---------- header stays put ---------- */
+/* The phone number and the Book button stay one glance away however
+   far down the page someone has read. */
+#site-header { position: sticky; top: 0; z-index: 55; }
+#reviews { scroll-margin-top: 130px; }
 
 /* hero headline line masks — the spans are built by motion.js;
    without JS these classes never appear and the h1 is plain text */
 .w-word { display: inline-block; }
 .w-mask {
   display: block; overflow: hidden;
-  /* a little room below the baseline so descenders aren't clipped
-     while the line is mid-rise */
   padding-bottom: 0.09em; margin-bottom: -0.09em;
 }
-.w-inner { display: block; will-change: transform; }
+.w-inner {
+  display: block; will-change: transform;
+  transition: transform 0.95s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.w-inner.risen { transform: none !important; }
 
-.hero-photo { will-change: clip-path; }
-.hero-photo img { will-change: transform; }
-
-/* parallax photos drift inside their frame (motion.js scales them up
-   first) — the frame has to clip, or the drift spills over the text */
-.side-photo { overflow: hidden; border-radius: 4px; }
-.side-photo img, .map-block img { will-change: transform; }
-
-/* ---------- header stays put ---------- */
-/* The whole header sticks: the phone number and the Book button stay
-   one glance away however far down the page someone has read. */
-#site-header { position: sticky; top: 0; z-index: 55; }
-#reviews { scroll-margin-top: 130px; }
+/* ---------- the ledger settles in as a list ---------- */
+/* Rows start hidden only when JS is on AND the visitor hasn't asked
+   for reduced motion — the .js class is set by an inline script in
+   the head, and motion.js adds .inview when the list first arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .ledger-list .ledger-item { opacity: 0; transform: translateY(10px); }
+  .js .ledger-list.inview .ledger-item {
+    opacity: 1; transform: none;
+    transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1), transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+}
 
 /* ---------- micro-interactions ---------- */
 
-/* nav links grow a line underneath instead of taking the browser's
-   default underline */
 .mainnav a:not(.btn) { position: relative; }
 .mainnav a:not(.btn)::after {
   content: ''; position: absolute; left: 0; bottom: -5px;
   width: 100%; height: 2px; background: var(--pine);
   transform: scaleX(0); transform-origin: right;
-  transition: transform 0.22s ease-out;
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .mainnav a:not(.btn):hover::after,
 .mainnav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 .mainnav a:hover, .mainnav a[aria-current="page"] { text-decoration: none; }
 
-/* buttons press, they don't just change colour */
-.btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out; }
+.btn { transition: background-color 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1); }
 .btn:active { transform: scale(0.97); }
 
-/* price rows lean in slightly on hover — a nudge, not a jump */
-.price-list li { transition: background-color 0.2s ease-out, padding-left 0.2s ease-out; }
-.price-list li:hover { background: var(--mist); padding-left: 9px; }
-table.prices tr { transition: background-color 0.2s ease-out; }
-table.prices tr:hover { background: var(--mist); }
-table.prices td:first-child { transition: padding-left 0.2s ease-out; }
-table.prices tr:hover td:first-child { padding-left: 11px; }
-
-/* ---------- services band (home page only) ---------- */
-/* One slow ticker with the everyday services, in the clinic green.
-   It duplicates what's listed right below it, so it's decorative —
-   aria-hidden, and it stops dead for reduced-motion users. */
-.marquee-band { background: var(--pine); color: #fff; overflow: hidden; padding: 13px 0; }
-.marquee-track { display: flex; width: max-content; animation: marquee 46s linear infinite; }
-.marquee-set { display: flex; align-items: center; }
-.marquee-set span {
-  font-family: "Libre Franklin", sans-serif; font-weight: 600;
-  font-size: 1.02rem; white-space: nowrap;
-}
-.marquee-set span::after { content: '·'; margin: 0 30px; opacity: 0.55; font-weight: 400; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.doc-row { transition: background-color 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+table.prices tr { transition: background-color 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+table.prices tr:hover { background: #fffdf8; }
 
 /* ---------- reduced motion ---------- */
-/* motion.js already refuses to run for these users; this covers the
-   pure-CSS pieces (the band, the hover transitions) too. */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  .tc-track { transition: none; }
-  .btn, .mainnav a::after, .price-list li,
-  table.prices tr, table.prices td:first-child { transition: none; }
+  .w-inner, .btn, .mainnav a::after, .doc-row,
+  table.prices tr, .quote-text, .ledger-detail { transition: none !important; }
 }

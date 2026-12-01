@@ -1,51 +1,19 @@
-/* Motion layer for the marketing pages (home, services, team, contact).
-   The booking page and the staff view don't load this — a form you're
-   halfway through should never slide around under you.
+/* Motion for the marketing pages. Deliberately small — see motion.css
+   for the choreography notes. Two jobs:
 
-   Rules it follows:
-   - One clock. Lenis is driven from gsap.ticker, never its own raf,
-     or scroll and animation drift apart and everything judders.
-   - Nothing is hidden until this file has run and found GSAP alive.
-     If the CDN is down the page is just the plain site, fully readable.
-   - prefers-reduced-motion means no smooth scroll, no reveals —
-     the content simply sits there, which is what those users asked for. */
+   1. The hero headline rises once, line by line, on load.
+   2. Each price list settles in row by row the first time it scrolls
+      into view (the CSS in motion.css does the actual animating).
+
+   No smooth scrolling, no section reveals. If the visitor asked for
+   reduced motion, this file does nothing at all and the page is
+   simply the page. */
 
 (function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
-  if (!window.gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ ease: 'power3.out', duration: 0.85 });
+  /* ---------- hero headline ---------- */
 
-  /* ---------- smooth scroll ---------- */
-
-  var lenis = null;
-  if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  // the chat panel has its own scrollbar — keep Lenis out of it,
-  // or the wheel gets stuck over the panel
-  var chatRoot = document.getElementById('chat-root');
-  if (chatRoot && 'MutationObserver' in window) {
-    var stampChat = function () {
-      chatRoot.querySelectorAll('.chat-panel, .chat-body').forEach(function (el) {
-        el.setAttribute('data-lenis-prevent', '');
-      });
-    };
-    new MutationObserver(stampChat).observe(chatRoot, { childList: true, subtree: true });
-    stampChat();
-  }
-
-  /* ---------- hero ---------- */
-
-  // Split the headline into lines and wrap each in a mask, so the lines
-  // can rise up from behind it. Words stay identical, and the h1 keeps
-  // its full text as an aria-label for screen readers.
   function splitToLines(el) {
     var text = el.textContent.trim().replace(/\s+/g, ' ');
     el.setAttribute('aria-label', text);
@@ -62,7 +30,6 @@
       el.appendChild(document.createTextNode(' '));
     });
 
-    // group the words into the lines they actually landed on
     var lines = [], line = [], top = null;
     words.forEach(function (s) {
       if (top === null || Math.abs(s.offsetTop - top) <= 2) {
@@ -76,13 +43,15 @@
     if (line.length) lines.push(line);
 
     el.innerHTML = '';
-    return lines.map(function (lineWords) {
+    return lines.map(function (lineWords, i) {
       var mask = document.createElement('span');
       mask.className = 'w-mask';
       mask.setAttribute('aria-hidden', 'true');
       var inner = document.createElement('span');
       inner.className = 'w-inner';
       inner.textContent = lineWords.join(' ');
+      inner.style.transform = 'translateY(112%)';
+      inner.style.transitionDelay = (i * 70) + 'ms';
       mask.appendChild(inner);
       el.appendChild(mask);
       return inner;
@@ -90,140 +59,41 @@
   }
 
   var heroH1 = document.querySelector('.hero h1');
-  var heroPhoto = document.querySelector('.hero-photo');
-  var heroRest = document.querySelectorAll('.hero .lede, .hero .hero-actions, .hero .trust-band, .hero .hero-note');
-
-  if (heroRest.length) {
-    gsap.set(heroRest, { opacity: 0, y: 22 });
-    gsap.to(heroRest, { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, delay: 0.35 });
-  }
-
-  if (heroPhoto) {
-    var heroImg = heroPhoto.querySelector('img');
-    gsap.fromTo(heroPhoto,
-      { clipPath: 'inset(0 0 100% 0)' },
-      { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'expo.out', delay: 0.15 });
-    if (heroImg) {
-      gsap.fromTo(heroImg, { scale: 1.18 }, { scale: 1, duration: 1.2, ease: 'expo.out', delay: 0.15 });
-    }
-  }
-
   if (heroH1) {
-    // hide it until the split is ready so it doesn't flash unsplit first;
-    // fonts change line breaks, so split after they've loaded
-    gsap.set(heroH1, { opacity: 0 });
     var splitDone = false;
     var runSplit = function () {
       if (splitDone) return;
       splitDone = true;
       var inners = splitToLines(heroH1);
-      gsap.set(heroH1, { opacity: 1 });
-      gsap.fromTo(inners,
-        { yPercent: 115 },
-        { yPercent: 0, duration: 1.05, ease: 'expo.out', stagger: 0.04 });
+      // two frames so the starting transform is painted before the rise
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          inners.forEach(function (inner) { inner.classList.add('risen'); });
+        });
+      });
     };
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(runSplit);
-      setTimeout(runSplit, 900); // fonts.ready is reliable, but never gate the headline on it
+      setTimeout(runSplit, 900); // never gate the headline on the font CDN
     } else {
       runSplit();
     }
   }
 
-  /* ---------- section reveals ---------- */
+  /* ---------- the ledger settling in ---------- */
 
-  // Everything animated registers here first, so a block and its children
-  // never get two animations stacked on top of each other.
-  var claimed = new Set();
-  function claim(el) {
-    if (claimed.has(el)) return false;
-    claimed.add(el);
-    return true;
-  }
-  function insideClaimed(el) {
-    var found = false;
-    claimed.forEach(function (c) { if (c !== el && c.contains(el)) found = true; });
-    return found;
-  }
-  function hasClaimedInside(el) {
-    var found = false;
-    claimed.forEach(function (c) { if (c !== el && el.contains(c)) found = true; });
-    return found;
-  }
-
-  var HIDDEN = { opacity: 0, y: 30 };
-
-  // grouped things — price rows, dentists, reviews, insurers — rise
-  // together with a small stagger rather than one lonely fade each
-  var groups = [
-    { box: '.infobar-grid', item: ':scope > div' },
-    { box: '.price-list', item: 'li' },
-    { box: 'table.prices', item: 'tr' },
-    { box: '.team-list', item: '.dentist' },
-    { box: '.reviews', item: '.review' },
-    { box: '.insurer-cols', item: 'li' },
-    { box: '.compare-grid', item: '.compare-col' },
-    { box: '.faq-list', item: 'details' }
-  ];
-  groups.forEach(function (g) {
-    document.querySelectorAll(g.box).forEach(function (box) {
-      var items = Array.prototype.filter.call(box.querySelectorAll(g.item), claim);
-      if (!items.length) return;
-      gsap.set(items, HIDDEN);
-      ScrollTrigger.batch(items, {
-        start: 'top 85%',
-        once: true,
-        onEnter: function (batch) {
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 });
+  var lists = document.querySelectorAll('.ledger-list');
+  if (lists.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('inview');
+          io.unobserve(entry.target);
         }
       });
-    });
-  });
-
-  // everything else — page heads, section headings, split columns,
-  // whole blocks — fades up on its own as it arrives
-  var singleSelectors = [
-    '.page-head',
-    '.tcarousel',
-    '.split > *',
-    'main h2',
-    '.price-group h2', '.price-group .group-note', '.price-group > p',
-    '.emergency-inner > *',
-    '.map-block',
-    'main .wrap > p'
-  ];
-  var singles = [];
-  singleSelectors.forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (el) {
-      if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
-      claim(el);
-      singles.push(el);
-    });
-  });
-  singles.forEach(function (el) {
-    gsap.set(el, HIDDEN);
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 85%',
-      once: true,
-      onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.85 }); }
-    });
-  });
-
-  /* ---------- parallax on the wide photos ---------- */
-  // Kept small: the photo is scaled up a touch so it has room to drift
-  // inside its frame without ever showing an edge.
-  document.querySelectorAll('.side-photo img, .map-block img').forEach(function (img) {
-    gsap.set(img, { scale: 1.2 });
-    gsap.fromTo(img, { yPercent: -9 }, {
-      yPercent: 9,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: img.closest('figure') || img,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-  });
+    }, { threshold: 0.12 });
+    lists.forEach(function (list) { io.observe(list); });
+  } else {
+    lists.forEach(function (list) { list.classList.add('inview'); });
+  }
 })();
