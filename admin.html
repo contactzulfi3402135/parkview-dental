@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front Desk — Parkview Dental</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="page-head admin-head">
+    <div>
+      <h1>Front desk view</h1>
+      <p style="color:var(--ink-soft);">Bookings from the website, the phone list, and messages left in the chat. When you text a patient to confirm, flip their status here so we don't double-book the chair.</p>
+    </div>
+    <button class="btn btn-outline" id="reset-data" type="button">Reset sample data</button>
+  </div>
+
+  <div class="admin-stats">
+    <div class="admin-stat"><span class="stat-num" id="stat-today">0</span><span class="stat-label">appointments today</span></div>
+    <div class="admin-stat"><span class="stat-num" id="stat-pending">0</span><span class="stat-label">waiting for confirmation text</span></div>
+    <div class="admin-stat"><span class="stat-num" id="stat-week">0</span><span class="stat-label">booked in the next 7 days</span></div>
+    <div class="admin-stat"><span class="stat-num" id="stat-leads">0</span><span class="stat-label">messages to call back</span></div>
+  </div>
+
+  <h2 style="margin-top: 26px;">Bookings</h2>
+  <div style="overflow-x:auto;">
+    <table class="admin-table" id="bookings-table">
+      <thead>
+        <tr><th>When</th><th>Patient</th><th>Appointment</th><th>Dentist</th><th>Ref</th><th>Via</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="bookings-body"></tbody>
+    </table>
+  </div>
+  <p class="empty-note hidden" id="bookings-empty">No bookings in the system. When someone books on the website or you add them by phone, they show up here.</p>
+
+  <h2>Messages to call back</h2>
+  <p class="small-print">Left through the website chat when it couldn't answer something. Oldest first — work down the list.</p>
+  <div id="leads-list"></div>
+  <p class="empty-note hidden" id="leads-empty">No messages waiting. Good inbox zero, enjoy it while it lasts.</p>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
