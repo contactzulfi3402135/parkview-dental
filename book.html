@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Appointment — Parkview Dental, Austin TX</title>
+<meta name="description" content="Book a dental appointment online at Parkview Dental, South Lamar Austin. Real availability, confirmation by text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Book an appointment</h1>
+    <p>Pick a time below and we'll hold it for you. Every online booking gets a confirmation text from Rosa within opening hours — if you don't hear from us, call (512) 555-0147.</p>
+  </div>
+
+  <div class="book-layout" id="book-layout">
+    <form id="book-form" novalidate>
+      <div class="book-step">
+        <h2><span class="step-num">1</span> What do you need?</h2>
+        <div class="field">
+          <label for="f-service">Appointment type</label>
+          <select id="f-service"></select>
+        </div>
+        <div class="field">
+          <label for="f-dentist">Dentist</label>
+          <select id="f-dentist">
+            <option value="any">No preference — first available</option>
+          </select>
+          <p class="hint">Cleanings are sometimes with Dana or Miguel, our hygienists. If that happens we'll tell you in the confirmation text.</p>
+        </div>
+      </div>
+
+      <div class="book-step">
+        <h2><span class="step-num">2</span> Pick a day</h2>
+        <div class="date-grid" id="date-grid"></div>
+        <p class="hint">We're closed Sundays. Saturdays fill up about two weeks out.</p>
+      </div>
+
+      <div class="book-step">
+        <h2><span class="step-num">3</span> Pick a time</h2>
+        <div class="slot-grid" id="slot-grid"></div>
+      </div>
+
+      <div class="book-step">
+        <h2><span class="step-num">4</span> Your details</h2>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" type="text" autocomplete="name" placeholder="e.g. Jordan Alvarez">
+          <p class="field-error" id="err-name">We need a name for the booking.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Mobile phone</label>
+          <input id="f-phone" type="tel" autocomplete="tel" placeholder="(512) 555-0100">
+          <p class="hint">This is where the confirmation text goes. We don't use it for anything else.</p>
+          <p class="field-error" id="err-phone">That phone number looks too short — check it and try again.</p>
+        </div>
+        <div class="field">
+          <label for="f-notes">Anything we should know? <span style="font-weight:400; color:var(--ink-soft);">(optional)</span></label>
+          <textarea id="f-notes" rows="3" placeholder="e.g. Nervous patient, pain in lower left molar since Tuesday, allergic to penicillin…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-solid" id="confirm-btn">Request this appointment</button>
+        <p class="hint" style="margin-top:10px;">No payment now. If you need to cancel, give us 24 hours' notice and there's no charge.</p>
+      </div>
+    </form>
+
+    <aside class="book-summary" aria-label="Your booking so far">
+      <h3>Your visit</h3>
+      <dl>
+        <div class="sum-row"><dt>Appointment</dt><dd id="sum-service">—</dd></div>
+        <div class="sum-row"><dt>Price</dt><dd id="sum-price">—</dd></div>
+        <div class="sum-row"><dt>Dentist</dt><dd id="sum-dentist">First available</dd></div>
+        <div class="sum-row"><dt>Day</dt><dd id="sum-date">—</dd></div>
+        <div class="sum-row"><dt>Time</dt><dd id="sum-time">—</dd></div>
+      </dl>
+      <p class="sum-note">Prices are our cash prices. With insurance, we bill your plan first and confirm your share by text before the visit.</p>
+    </aside>
+  </div>
+
+  <div class="confirmation hidden" id="confirmation" role="status">
+    <h2>Request received — thank you.</h2>
+    <p>Your booking reference is <span class="ref" id="conf-ref"></span>. Keep it handy; if you need to change anything, quote it when you call.</p>
+    <p id="conf-summary"></p>
+    <p>Rosa confirms every online booking by text during opening hours. If the time you picked has just been taken by someone else, she'll offer you the nearest alternatives — it happens occasionally, and we're sorry in advance.</p>
+    <p><a class="btn btn-outline" href="index.html">Back to the home page</a></p>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<div id="chat-root"></div>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
