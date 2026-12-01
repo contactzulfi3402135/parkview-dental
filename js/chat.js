@@ -24,7 +24,7 @@ var ChatKB = (function () {
   var INTENTS = [
     {
       key: 'emergency',
-      match: ['in pain', 'hurts', 'hurt bad', 'toothache', 'emergency', 'swollen', 'swelling', 'bleeding', 'broke my tooth', 'broken tooth', 'chipped', 'knocked out', 'abscess', 'jaw hurts'],
+      match: ['in pain', 'hurt', 'hurts', 'ache', 'aches', 'toothache', 'emergency', 'swollen', 'swelling', 'bleeding', 'broke my tooth', 'broken tooth', 'chipped', 'knocked out', 'abscess'],
       reply: function () {
         return pick([
           '<p>I\'m sorry — tooth pain is miserable. We hold <strong>two emergency slots every weekday morning</strong> and they go fast, so please call us right now at <a href="' + PARKVIEW.phoneHref + '"><strong>' + PARKVIEW.phone + '</strong></a> rather than waiting on chat.</p><p>An emergency visit with an X-ray is $65, and that comes off the treatment if you go ahead the same day. If it\'s after hours, call anyway — the voicemail says which dentist is on call.</p>',
@@ -41,35 +41,35 @@ var ChatKB = (function () {
     },
     {
       key: 'implant-price',
-      match: ['implant'],
+      match: ['implant', 'implants'],
       reply: function () {
         return '<p>The <strong>implant consult is free</strong> — it includes a 3D scan and a written plan. The implant itself, with the crown, is <strong>from $3,200</strong>; most people land between $3,200 and $3,900 depending on whether a bone graft is needed. You\'ll know your number at the consult, not after.</p><p>Dr. Okafor does implants start to finish here.</p>' + bookBtn('implant-consult', 'Book a free implant consult');
       }
     },
     {
       key: 'braces',
-      match: ['braces', 'orthodont', 'straighten', 'invisalign', 'crooked teeth'],
+      match: ['braces', 'orthodontics', 'orthodontist', 'straighten', 'invisalign', 'crooked teeth'],
       reply: function () {
         return '<p>Two answers, honestly: <strong>Invisalign — yes</strong>, that\'s Dr. Raman, and the consult is free. Full treatment runs from $3,800 depending on how much movement you need.</p><p><strong>Traditional braces — we refer out</strong> to Dr. Whitfield\'s orthodontics practice two blocks away. They\'re better at it than we\'d be, and we send your X-rays over free.</p>' + bookBtn('invisalign', 'Book a free Invisalign consult');
       }
     },
     {
       key: 'kids',
-      match: ['kid', 'child', 'children', 'toddler', 'son', 'daughter', 'pediatric', 'paediatric'],
+      match: ['kid', 'kids', 'child', 'children', 'toddler', 'my son', 'my daughter', 'pediatric', 'paediatric'],
       reply: function () {
         return '<p>We see kids from about age 3. ' + priceLine(serviceById('kids-cleaning')) + ', usually with Dr. Beckett — children ask for him by name, which we still find surprising. Parents can stay in the room the whole time.</p>' + bookBtn('kids-cleaning', 'Book a kids\' cleaning');
       }
     },
     {
       key: 'cleaning-price',
-      match: ['cleaning', 'clean my teeth', 'checkup', 'check-up', 'check up', 'exam'],
+      match: ['cleaning', 'cleanings', 'cleaned', 'clean', 'checkup', 'check-up', 'check up', 'exam', 'exams'],
       reply: function () {
         return '<p>' + priceLine(serviceById('cleaning')) + ' — that\'s the full first visit: exam, cleaning, and X-rays, about an hour. If you only want the checkup without a cleaning it\'s $85.</p><p>Appointments are a proper 40 minutes, not a rushed fifteen.</p>' + bookBtn('cleaning', 'Book a cleaning');
       }
     },
     {
       key: 'repair-price',
-      match: ['filling', 'crown', 'root canal', 'extraction', 'pull my tooth', 'pull a tooth', 'wisdom'],
+      match: ['filling', 'fillings', 'crown', 'crowns', 'root canal', 'extraction', 'extractions', 'pull my tooth', 'pull a tooth', 'wisdom'],
       reply: function (text) {
         var bits = [];
         if (text.indexOf('filling') > -1) bits.push(priceLine(serviceById('filling')) + ' depending on size');
@@ -82,14 +82,14 @@ var ChatKB = (function () {
     },
     {
       key: 'prices-general',
-      match: ['price', 'prices', 'cost', 'how much', 'fee', 'charge'],
+      match: ['price', 'prices', 'cost', 'costs', 'how much', 'fee', 'fees', 'charge', 'charges'],
       reply: function () {
         return '<p>Happy to — the short version: cleaning &amp; exam <strong>$120</strong>, kids\' cleaning <strong>$75</strong>, fillings <strong>$180–$260</strong>, crowns <strong>$950</strong>, whitening <strong>$450</strong>, emergency visit <strong>$65</strong>. Implant and Invisalign consults are free.</p><p>The full list is on the <a href="services.html">services page</a> — same list that\'s pinned up at the desk. Or ask me about a specific treatment.</p>';
       }
     },
     {
       key: 'hours',
-      match: ['hour', 'open', 'close', 'when are you', 'saturday', 'sunday', 'weekend'],
+      match: ['hour', 'hours', 'open', 'opens', 'close', 'closed', 'closes', 'when are you', 'saturday', 'sunday', 'weekend'],
       reply: function () {
         var now = new Date();
         var today = PARKVIEW.hours[now.getDay()];
@@ -101,21 +101,21 @@ var ChatKB = (function () {
     },
     {
       key: 'insurance',
-      match: ['insurance', 'delta', 'cigna', 'aetna', 'metlife', 'coverage', 'covered', 'plan'],
+      match: ['insurance', 'delta', 'cigna', 'aetna', 'metlife', 'coverage', 'covered', 'plan', 'plans'],
       reply: function () {
         return '<p>We bill these directly: <strong>' + INSURERS.join(', ') + '</strong>. You just pay your share at the desk.</p><p>If yours isn\'t on the list, call us at ' + PARKVIEW.phone + ' before you book — we\'ll check your out-of-network coverage free and tell you honestly whether it\'s worth using.</p>';
       }
     },
     {
       key: 'parking',
-      match: ['park', 'garage', 'drive', 'car'],
+      match: ['park', 'parking', 'garage', 'drive', 'driving'],
       reply: function () {
         return '<p>Use the <strong>city garage on 5th Street</strong> — two minutes\' walk. Bring your ticket to the front desk and we validate for 2 hours, which covers any appointment we\'ve ever run. There\'s metered parking on Treadwell too, but the garage is easier.</p>';
       }
     },
     {
       key: 'location',
-      match: ['where', 'address', 'located', 'direction', 'get there', 'get to you'],
+      match: ['where', 'address', 'located', 'direction', 'directions', 'get there', 'get to you'],
       reply: function () {
         return '<p>We\'re at <strong>' + PARKVIEW.addressLines[0] + ', ' + PARKVIEW.addressLines[1] + '</strong> — east side of South Lamar, two blocks south of Barton Springs Rd, same building as the pharmacy. Look for the green door. The 3 and 300 buses stop right outside.</p>';
       }
@@ -129,7 +129,7 @@ var ChatKB = (function () {
     },
     {
       key: 'book',
-      match: ['book', 'appointment', 'schedule', 'see a dentist', 'visit'],
+      match: ['book', 'booking', 'appointment', 'appointments', 'schedule', 'see a dentist', 'visit'],
       reply: function () {
         return '<p>Easy — the booking page shows real availability for the next two weeks, Sundays excluded (we\'re closed). Pick a service, a day, a time, and we\'ll text you to confirm.</p>' + bookBtn(null, 'Open the booking page');
       }
@@ -171,11 +171,18 @@ var ChatKB = (function () {
     }
   ];
 
+  // Whole-word matching. Plain substring search was a bug farm:
+  // "gift cards" matched parking (car), "in person" matched kids (son),
+  // "this" matched the greeting (hi). Plurals are listed explicitly.
+  function keywordRegex(kw) {
+    return new RegExp('\\b' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
+  }
+
   function matchIntent(text) {
-    var t = ' ' + text.toLowerCase() + ' ';
+    var t = text.toLowerCase();
     for (var i = 0; i < INTENTS.length; i++) {
       for (var j = 0; j < INTENTS[i].match.length; j++) {
-        if (t.indexOf(INTENTS[i].match[j]) > -1) return INTENTS[i];
+        if (keywordRegex(INTENTS[i].match[j]).test(t)) return INTENTS[i];
       }
     }
     return null;
